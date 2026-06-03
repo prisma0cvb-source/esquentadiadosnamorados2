@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Esquenta do Dia dos Namorados 💕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #D4537E;
+    --rose-light: #FBEAF0;
+    --rose-dark: #4B1528;
+    --blush: #F4C0D1;
+    --cream: #FDF8F2;
+    --warm: #F5EFE6;
+    --gold: #BA7517;
+    --gold-light: #FAEEDA;
+    --text: #2C1A20;
+    --muted: #7A5563;
+    --border: rgba(212, 83, 126, 0.15);
+    --section-border: rgba(212, 83, 126, 0.2);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    text-align: center;
+    padding: 80px 24px 60px;
+    background: linear-gradient(160deg, #FBEAF0 0%, var(--cream) 60%);
+    border-bottom: 1px solid var(--section-border);
+    overflow: hidden;
+  }
+
+
+
+  .header-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  h1 span {
+    color: var(--rose);
+    font-style: italic;
+  }
+
+  .subtitle {
+    font-size: 16px;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.7;
+    border-left: 2px solid var(--blush);
+    padding-left: 16px;
+    text-align: left;
+  }
+
+  .heart-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 32px 0 0;
+    color: var(--rose);
+    font-size: 18px;
+    opacity: 0.5;
+  }
+
+  .heart-divider::before,
+  .heart-divider::after {
+    content: '';
+    height: 1px;
+    width: 60px;
+    background: var(--blush);
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(253, 248, 242, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--section-border);
+    padding: 0 24px;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 0;
+    max-width: 760px;
+    margin: 0 auto;
+    justify-content: center;
+  }
+
+  nav a {
+    display: block;
+    padding: 16px 28px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    color: var(--muted);
+    text-transform: uppercase;
+    transition: color 0.2s, border-bottom-color 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+
+  nav a:hover {
+    color: var(--rose);
+    border-bottom-color: var(--rose);
+  }
+
+  /* MAIN */
+  main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 64px 0 0;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 32px;
+    line-height: 1.2;
+  }
+
+  /* GUESTS */
+  .guests-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .guest-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .guest-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(212, 83, 126, 0.1);
+  }
+
+  .guest-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rose), var(--blush));
+  }
+
+  .guest-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--rose-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+
+  .guest-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+
+  .badge-honor {
+    background: var(--rose-light);
+    color: var(--rose);
+  }
+
+  .badge-vip {
+    background: var(--gold-light);
+    color: var(--gold);
+  }
+
+  .guest-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .guest-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* MENU */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .menu-category {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .menu-category h3 {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    font-size: 14px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .menu-item:last-child { border-bottom: none; }
+
+  .menu-item::before {
+    content: '—';
+    color: var(--blush);
+    font-size: 12px;
+  }
+
+  .menu-surprise {
+    background: linear-gradient(135deg, var(--rose-light), var(--gold-light));
+    border: 1px dashed rgba(212, 83, 126, 0.3);
+    border-radius: 12px;
+    padding: 20px 24px;
+    text-align: center;
+  }
+
+  .menu-surprise .surprise-icon { font-size: 28px; margin-bottom: 8px; }
+
+  .menu-surprise p {
+    font-size: 14px;
+    color: var(--rose-dark);
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* PROGRAMAÇÃO */
+  .prog-intro {
+    background: var(--warm);
+    border-left: 3px solid var(--rose);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin-bottom: 32px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .stages {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .stages::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 56px;
+    bottom: 56px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--blush), transparent);
+  }
+
+  .stage {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 0;
+    padding-bottom: 28px;
+  }
+
+  .stage-num-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 4px;
+  }
+
+  .stage-num {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: white;
+    border: 1.5px solid var(--rose);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--rose);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stage-content {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-left: 12px;
+  }
+
+  .stage-tag {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .stage-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .stage-game {
+    display: inline-block;
+    background: var(--rose-light);
+    color: var(--rose-dark);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+
+  .stage-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* FIFA CHALLENGE */
+  .challenge-box {
+    background: white;
+    border: 1.5px solid var(--gold);
+    border-radius: 16px;
+    padding: 28px 24px;
+    margin: 28px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .challenge-box::before {
+    content: '⚽';
+    position: absolute;
+    font-size: 100px;
+    right: -10px;
+    bottom: -10px;
+    opacity: 0.06;
+    line-height: 1;
+  }
+
+  .challenge-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .challenge-icon {
+    font-size: 24px;
+    background: var(--gold-light);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .challenge-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .challenge-subtitle {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .challenge-reward {
+    background: var(--gold-light);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #6B4A0A;
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .challenge-reward strong {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 4px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .challenge-rules {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    font-style: italic;
+  }
+
+  /* ENCERRAMENTO */
+  .closing-box {
+    background: #0D0D0D;
+    border-radius: 16px;
+    padding: 32px 28px;
+    margin-top: 28px;
+    position: relative;
+    overflow: hidden;
+    color: #EEE;
+  }
+
+  .closing-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(180, 30, 30, 0.15), transparent 60%);
+  }
+
+  .closing-eye {
+    font-size: 48px;
+    margin-bottom: 12px;
+    display: block;
+    position: relative;
+  }
+
+  .closing-label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #B22222;
+    font-weight: 500;
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .closing-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 12px;
+    position: relative;
+  }
+
+  .closing-title span {
+    color: #cc3333;
+    font-style: italic;
+  }
+
+  .closing-desc {
+    font-size: 14px;
+    color: #AAA;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 24px;
+    border-top: 1px solid var(--section-border);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  footer .hearts {
+    font-size: 16px;
+    color: var(--rose);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  header, nav, section {
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  section:nth-child(2) { animation-delay: 0.1s; }
+  section:nth-child(3) { animation-delay: 0.2s; }
+  section:nth-child(4) { animation-delay: 0.3s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .guests-grid, .menu-grid { grid-template-columns: 1fr; }
+    nav a { padding: 14px 12px; font-size: 11px; }
+    h2 { font-size: 26px; }
+    header { padding: 56px 20px 44px; }
+    main { padding: 0 16px 60px; }
+    .stage { grid-template-columns: 44px 1fr; }
+    .stage-num { width: 32px; height: 32px; font-size: 12px; }
+    .stages::before { left: 22px; }
+    .challenge-box { padding: 22px 18px; }
+    .closing-box { padding: 24px 20px; }
+    h1 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="header-eyebrow">✦ Evento Especial ✦</p>
+  <h1>Esquenta do Dia<br>dos <span>Namorados</span></h1>
+  <p class="subtitle">Uma noite de jogos, comida e diversão antes da data oficial.</p>
+  <div class="heart-divider">♥</div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#programacao">Programação</a></li>
+    <li><a href="#convidados">Convidados</a></li>
+    <li><a href="#cardapio">Cardápio</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- CONVIDADOS -->
+  <section id="convidados">
+    <p class="section-label">✦ Lista Oficial</p>
+    <h2>Convidados da Noite</h2>
+    <div class="guests-grid">
+
+      <div class="guest-card">
+        <div class="guest-avatar">👑</div>
+        <span class="guest-badge badge-honor">Convidada de Honra</span>
+        <p class="guest-name">Maria Eduarda Magalhães</p>
+        <p class="guest-desc">A razão de tudo isso. A protagonista absoluta da noite. Sua presença é o evento.</p>
+      </div>
+
+      <div class="guest-card">
+        <div class="guest-avatar">🐱</div>
+        <span class="guest-badge badge-vip">Convidada VIP Felina</span>
+        <p class="guest-name">GAIA</p>
+        <p class="guest-desc">Participante oficial. Presença confirmada, apesar de ainda não ter sido consultada sobre isso. Representa a delegação dos gatos.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CARDÁPIO -->
+  <section id="cardapio">
+    <p class="section-label">✦ Gastronomia</p>
+    <h2>Cardápio da Noite</h2>
+
+    <div class="menu-grid">
+      <div class="menu-category">
+        <h3>🍕 Petiscos & Comidas</h3>
+        <div class="menu-item" style="font-style:italic; color: var(--rose);">Tudo surpresa 🤫</div>
+        <div class="menu-item" style="font-size:12px; color: var(--muted);">Os itens vão chegando conforme a noite avança e os jogos passam. Faz parte da experiência.</div>
+      </div>
+      <div class="menu-category">
+        <h3>🔓 O que é liberado na noite</h3>
+        <div class="menu-item">🍷 Open Vinho</div>
+        <div class="menu-item">🌿 Open Maconha</div>
+      </div>
+    </div>
+
+    <div class="menu-surprise">
+      <div class="surprise-icon">🎁</div>
+      <p>Sobremesas surpresa a revelar ao longo da noite…<br>pelo menos uma delas pode ser desbloqueada.</p>
+    </div>
+  </section>
+
+  <!-- PROGRAMAÇÃO -->
+  <section id="programacao">
+    <p class="section-label">✦ A Noite</p>
+    <h2>Programação</h2>
+
+    <div class="prog-intro">
+      A programação da noite consiste em uma sequência de jogos cuidadosamente selecionados, indo dos mais acessíveis aos mais desafiadores. O objetivo é descobrir quais estilos de jogo agradam mais à convidada principal.
+    </div>
+
+    <div class="stages">
+
+      <div class="stage">
+        <div class="stage-num-wrap">
+          <div class="stage-num">1</div>
+        </div>
+        <div class="stage-content">
+          <p class="stage-tag">Etapa 1 — Maior chance de agradar</p>
+          <p class="stage-title">Primeiro Jogo da Noite</p>
+          <span class="stage-game">✦ Jogo a revelar</span>
+          <p class="stage-desc">A aposta mais segura da programação. Um jogo leve e com grandes chances de aprovação.</p>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-num-wrap">
+          <div class="stage-num">2</div>
+        </div>
+        <div class="stage-content">
+          <p class="stage-tag">Etapa 2 — Chance intermediária</p>
+          <p class="stage-title">Segundo Jogo da Noite</p>
+          <span class="stage-game">✦ Jogo a revelar</span>
+          <p class="stage-desc">Um estilo que pode surpreender positivamente ou não. Resultado imprevisível.</p>
+        </div>
+      </div>
+
+      <!-- FIFA CHALLENGE entre etapas 2 e 3 -->
+      <div class="challenge-box">
+        <div class="challenge-header">
+          <div class="challenge-icon">⚽</div>
+          <div>
+            <p class="challenge-subtitle">Desafio Especial</p>
+            <p class="challenge-title">Desafio FIFA 1×1</p>
+          </div>
+        </div>
+
+        <div class="challenge-reward">
+          <strong>🏆 Recompensa Secreta</strong>
+          Se Maria Eduarda vencer uma partida 1×1 contra o organizador do evento, ela desbloqueia uma informação secreta: uma das sobremesas surpresa da noite será revelada.
+        </div>
+
+        <p class="challenge-rules">
+          Regras do handicap: como o anfitrião possui habilidade significativamente superior à da convidada, ele só poderá jogar com times muito ruins — e somente poderá marcar gols de fora da área. Qualquer outro gol não conta.
+        </p>
+      </div>
+
+      <div class="stage">
+        <div class="stage-num-wrap">
+          <div class="stage-num">3</div>
+        </div>
+        <div class="stage-content">
+          <p class="stage-tag">Etapa 3 — O mais diferente</p>
+          <p class="stage-title">Terceiro Jogo da Noite</p>
+          <span class="stage-game">✦ Jogo a revelar</span>
+          <p class="stage-desc">A experiência mais fora da zona de conforto. Pode se tornar o favorito da noite ou ser completamente rejeitado.</p>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stage-num-wrap">
+          <div class="stage-num">4</div>
+        </div>
+        <div class="stage-content">
+          <p class="stage-tag">Etapa 4 — Desafio Bônus</p>
+          <p class="stage-title">Quarto Jogo da Noite</p>
+          <span class="stage-game">✦ Jogo a revelar</span>
+          <p class="stage-desc">Modo avançado. Um jogo reconhecidamente difícil, destinado apenas aos mais corajosos.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ENCERRAMENTO -->
+    <div class="closing-box">
+      <span class="closing-eye">🧟</span>
+      <p class="closing-label">✦ Sessão Especial de Terror — Encerramento</p>
+      <p class="closing-title">Resident Evil <span>4</span></p>
+      <p class="closing-desc">Após os desafios competitivos, a noite termina com uma sessão cooperativa de sustos, tensão e diversão — assistindo e jogando Resident Evil 4. Boa sorte.</p>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <span class="hearts">♥ ♥ ♥</span>
+  Uma noite especialmente preparada com muito carinho.
+</footer>
+
+</body>
+</html>
